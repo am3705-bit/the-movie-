@@ -642,3 +642,40 @@ footer p {
     }
 
 }
+
+/* =====================================
+   MOVIE PLAYER IMPROVEMENTS
+===================================== */
+
+.player-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+#moviePlayer {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050811;
+    border: 2px solid #34435e;
+    border-radius: 12px;
+}
+
+.player-message {
+    text-align: center;
+    margin: 15px 0;
+    color: #cbd5e1;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.player-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
