@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="build" content="2026-12-18.1">
+
+    <meta name="description"
+          content="A New Beginning in Seabrook - An original romance anime feature film.">
+
+    <title>A New Beginning in Seabrook</title>
+
+    <style>
+        /* =================================
+           GENERAL SETTINGS
+        ================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101525;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =================================
+           HEADER
+        ================================= */
+
+        header {
+            width: 100%;
+            padding: 20px 7%;
+            background: #101525;
+            border-bottom: 1px solid #28334b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #8bbdff;
+        }
+
+        /* =================================
+           HERO SECTION
+        ================================= */
+
+        .hero {
+            min-height: 520px;
+            padding: 90px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(10, 17, 35, 0.65),
+                    rgba(10, 17, 35, 0.95)
+                ),
+                linear-gradient(
+                    135deg,
+                    #315b87,
+                    #182d50,
+                    #101525
+                );
+        }
+
+        .hero-label {
+            color: #a9d3ff;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 6vw, 64px);
+            max-width: 900px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #d5deeb;
+            max-width: 650px;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 7px;
+            background: #609ce8;
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .primary-button:hover {
+            background: #397acb;
+        }
+
+        /* =================================
+           GENERAL SECTIONS
+        ================================= */
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #aab7ca;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* =================================
+           MOVIE INFORMATION
+        ================================= */
+
+        .movie-information {
+            background: #151e31;
+        }
+
+        .information-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .information-card {
+            background: #202c43;
+            border: 1px solid #34435e;
+            border-radius: 10px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .information-card h3 {
+            color: #91c4ff;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .information-card p {
+            font-size: 16px;
+        }
+
+        /* =================================
+           STORY
+        ================================= */
+
+        .story {
+            background: #101525;
+        }
+
+        .story-content {
+            max-width: 850px;
+            margin: auto;
+            background: #1b263c;
+            border: 1px solid #34435e;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .story-content p {
+            color: #d5deeb;
+            margin-bottom: 16px;
+        }
+
+        .story-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =================================
+           CHARACTERS
+        ================================= */
+
+        .characters {
+            background: #151e31;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .character-card {
+            background: #202c43;
+            border: 1px solid #34435e;
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .character-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #344c70;
+            color: #ffffff;
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .character-card h3 {
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .character-role {
+            color: #91c4ff;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .character-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* =================================
+           SETTING
+        ================================= */
+
+        .setting {
+            background: #101525;
+        }
+
+        .setting-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .setting-content h3 {
+            color: #91c4ff;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .setting-content p {
+            color: #cbd5e1;
+        }
+
+        /* =================================
+           MOVIE PLAYER
+        ================================= */
+
+        .movie-player-section {
+            background: #151e31;
+        }
+
+        .player-container {
+            max-width: 950px;
+            margin: auto;
+            background: #080d17;
+            border: 1px solid #34435e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            max-height: 530px;
+            background: #000000;
+            border-radius: 8px;
+        }
+
+        .player-message {
+            color: #aab7ca;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            padding: 11px 22px;
+            background: #283b59;
+            color: white;
+            border: 1px solid #496587;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .secondary-button:hover {
+            background: #385477;
+        }
+
+        /* =================================
+           ENDING TEASER
+        ================================= */
+
+        .ending {
+            text-align: center;
+            background: #101525;
+            padding: 85px 8%;
+        }
+
+        .ending h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .ending h3 {
+            color: #91c4ff;
+            font-size: 28px;
+        }
+
+        .ending p {
+            color: #aab7ca;
+            margin-top: 15px;
+        }
+
+        /* =================================
+           FOOTER
+        ================================= */
+
+        footer {
+            background: #080d17;
+            border-top: 1px solid #28334b;
+            padding: 25px;
+            text-align: center;
+            color: #8391a6;
+            font-size: 13px;
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN
+        ================================= */
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 430px;
+                padding: 65px 6%;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            .story-content {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <header>
+
+        <div class="logo">
+            A New Beginning in Seabrook
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#story">Story</a>
+            <a href="#characters">Characters</a>
+            <a href="#setting">Setting</a>
+            <a href="#movie">Movie</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =================================
+         HERO
+    ================================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-label">
+                AN ORIGINAL ANIME FEATURE FILM
+            </div>
+
+            <h1>
+                A New Beginning in Seabrook
+            </h1>
+
+            <p>
+                Sometimes, a fresh start can lead to
+                something completely unexpected.
+            </p>
+
+            <a href="#story" class="primary-button">
+                Discover the Story
+            </a>
+
+        </section>
+
+
+        <!-- =================================
+             MOVIE INFORMATION
+        ================================== -->
+
+        <section class="movie-information">
+
+            <h2 class="section-heading">
+                Movie Information
+            </h2>
+
+            <p class="section-description">
+                Get to know the film before watching.
+            </p>
+
+            <div class="information-grid">
+
+                <div class="information-card">
+                    <h3>GENRE</h3>
+                    <p>Romance / Comedy / Drama</p>
+                </div>
+
+                <div class="information-card">
+                    <h3>ANIMATION</h3>
+                    <p>Anime</p>
+                </div>
+
+                <div class="information-card">
+                    <h3>RUNTIME</h3>
+                    <p>Approximately 130 minutes</p>
+                </div>
+
+                <div class="information-card">
+                    <h3>SETTING</h3>
+                    <p>Seabrook, Florida</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             STORY
+        ================================== -->
+
+        <section class="story" id="story">
+
+            <h2 class="section-heading">
+                The Story
+            </h2>
+
+            <p class="section-description">
+                A story about friendship, confidence,
+                love, and new beginnings.
+            </p>
+
+            <div class="story-content">
+
+                <p>
+                    Lucas Mitchell is a shy 15-year-old
+                    student who transfers to Lakeside
+                    High School in search of a fresh start.
+                </p>
+
+                <p>
+                    He hopes that this new beginning
+                    will help him become more confident
+                    and comfortable around others.
+                </p>
+
+                <p>
+                    At his new school, he meets
+                    Sophie Bennett, a kind and quiet
+                    student who is in his class.
+                </p>
+
+                <p>
+                    An accidental conversation brings
+                    them together. As they become friends,
+                    they gradually discover that their
+                    feelings for one another are changing.
+                </p>
+
+                <p>
+                    Together, they explore Seabrook,
+                    experience everyday school life,
+                    and help each other overcome
+                    personal challenges.
+                </p>
+
+                <p>
+                    Their journey becomes a new beginning
+                    for both of them.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CHARACTERS
+        ================================== -->
+
+        <section class="characters" id="characters">
+
+            <h2 class="section-heading">
+                Main Characters
+            </h2>
+
+            <p class="section-description">
+                Meet the two main characters
+                of A New Beginning in Seabrook.
+            </p>
+
+            <div class="character-grid">
+
+                <!-- LUCAS -->
+
+                <div class="character-card">
+
+                    <div class="character-placeholder">
+                        L
+                    </div>
+
+                    <h3>Lucas Mitchell</h3>
+
+                    <div class="character-role">
+                        Main Character
+                    </div>
+
+                    <p>
+                        Age: 15
+                        <br>
+                        Brown hair and blue eyes.
+                        <br>
+                        Shy, quiet, intelligent, and kind.
+                        <br><br>
+                        A new student hoping to become
+                        more confident and make a fresh start.
+                    </p>
+
+                </div>
+
+
+                <!-- SOPHIE -->
+
+                <div class="character-card">
+
+                    <div class="character-placeholder">
+                        S
+                    </div>
+
+                    <h3>Sophie Bennett</h3>
+
+                    <div class="character-role">
+                        Main Character
+                    </div>
+
+                    <p>
+                        Age: 15
+                        <br>
+                        Long wavy blonde hair and blue eyes.
+                        <br>
+                        Sweet, kind, shy, and thoughtful.
+                        <br><br>
+                        A student who gradually becomes
+                        an important part of Lucas's life.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SETTING
+        ================================== -->
+
+        <section class="setting" id="setting">
+
+            <h2 class="section-heading">
+                Welcome to Seabrook
+            </h2>
+
+            <p class="section-description">
+                A beautiful fictional coastal town
+                in Florida, USA.
+            </p>
+
+            <div class="setting-content">
+
+                <h3>Lakeside High School</h3>
+
+                <p>
+                    A large, traditional American high school
+                    with a beautiful campus.
+                </p>
+
+                <br>
+
+                <p>
+                    The school includes classrooms,
+                    a cafeteria, library, gymnasium,
+                    sports fields, auditorium,
+                    music rooms, and outdoor gardens.
+                </p>
+
+                <br>
+
+                <h3>The Town</h3>
+
+                <p>
+                    Seabrook has beaches, cafés,
+                    restaurants, parks, shops,
+                    and beautiful ocean views.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MOVIE PLAYER
+        ================================== -->
+
+        <section class="movie-player-section" id="movie">
+
+            <h2 class="section-heading">
+                Watch the Movie
+            </h2>
+
+            <p class="section-description">
+                The animated feature film will appear here.
+            </p>
+
+            <div class="player-container">
+
+                <video
+                    id="moviePlayer"
+                    preload="none"
+                    playsinline>
+                </video>
+
+                <p
+                    class="player-message"
+                    id="playerMessage"
+                    role="status"
+                    aria-live="polite">
+
+                    The movie is currently in production.
+                    Check back when it is ready!
+                </p>
+
+                <div class="player-controls">
+
+                    <button
+                        class="primary-button"
+                        id="startButton"
+                        type="button">
+
+                        Start Movie
+
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="restartButton"
+                        type="button">
+
+                        Restart Movie
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ENDING TEASER
+        ================================== -->
+
+        <section class="ending">
+
+            <h2>One New Beginning...</h2>
+
+            <h3>And More to Come.</h3>
+
+            <p>
+                A happy ending is only the beginning
+                of another adventure.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer>
+
+        <p>
+            A New Beginning in Seabrook
+        </p>
+
+        <p>
+            Original Animated Feature Film
+        </p>
+
+        <p>
+            Build: <span id="buildDisplay">Loading...</span>
+        </p>
+
+    </footer>
+
+
+    <!-- =================================
+         JAVASCRIPT
+         BUILD UPDATE SYSTEM
+    ================================== -->
+
+    <script>
+
+        /* =================================
+           BUILD INFORMATION
+        ================================= */
+
+        const BUILD_VERSION =
+            document.querySelector(
+                'meta[name="build"]'
+            ).content;
+
+        const RELOAD_GUARD_KEY =
+            "seabrook_update_reload";
+
+
+        /* =================================
+           VERSION COMPARISON
+        ================================= */
+
+        function compareBuildVersions(a, b) {
+
+            const pattern =
+                /^(\d{4}-\d{2}-\d{2})\.(\d+)$/;
+
+            const versionA = a.match(pattern);
+            const versionB = b.match(pattern);
+
+            if (!versionA || !versionB) {
+                return 0;
+            }
+
+            if (versionA[1] > versionB[1]) {
+                return 1;
+            }
+
+            if (versionA[1] < versionB[1]) {
+                return -1;
+            }
+
+            const numberA = Number(versionA[2]);
+            const numberB = Number(versionB[2]);
+
+            if (numberA > numberB) {
+                return 1;
+            }
+
+            if (numberA < numberB) {
+                return -1;
+            }
+
+            return 0;
+        }
+
+
+        /* =================================
+           UPDATE CHECKING
+        ================================= */
+
+        async function checkForNewerBuild() {
+
+            try {
+
+                const pageURL =
+                    new URL(window.location.href);
+
+                pageURL.searchParams.set(
+                    "_build_check",
+                    Date.now().toString()
+                );
+
+                const response = await fetch(
+                    pageURL.toString(),
+                    {
+                        cache: "no-store"
+                    }
+                );
+
+                if (!response.ok) {
+                    return false;
+                }
+
+                const html = await response.text();
+
+                const documentCopy =
+                    new DOMParser().parseFromString(
+                        html,
+                        "text/html"
+                    );
+
+                const publishedBuild =
+                    documentCopy.querySelector(
+                        'meta[name="build"]'
+                    );
+
+                if (!publishedBuild) {
+                    return false;
+                }
+
+                const remoteBuild =
+                    publishedBuild.content;
+
+                const comparison =
+                    compareBuildVersions(
+                        remoteBuild,
+                        BUILD_VERSION
+                    );
+
+                if (comparison > 0) {
+
+                    let alreadyReloaded = false;
+
+                    try {
+                        alreadyReloaded =
+                            sessionStorage.getItem(
+                                RELOAD_GUARD_KEY
+                            ) === remoteBuild;
+                    } catch (error) {
+                        console.warn(
+                            "Session storage unavailable."
+                        );
+                    }
+
+                    if (!alreadyReloaded) {
+
+                        try {
+                            sessionStorage.setItem(
+                                RELOAD_GUARD_KEY,
+                                remoteBuild
+                            );
+                        } catch (error) {
+                            console.warn(
+                                "Could not save reload guard."
+                            );
+                        }
+
+                        const reloadURL =
+                            new URL(window.location.href);
+
+                        reloadURL.searchParams.set(
+                            "_build_refresh",
+                            remoteBuild
+                        );
+
+                        window.location.replace(
+                            reloadURL.toString()
+                        );
+
+                        return true;
+                    }
+
+                    showPlayerMessage(
+                        "A newer version is available. " +
+                        "Please reload the website."
+                    );
+
+                    return true;
+                }
+
+                return false;
+
+            } catch (error) {
+
+                console.warn(
+                    "Build update check failed:",
+                    error
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        /* =================================
+           PLAYER MESSAGE
+        ================================= */
+
+        function showPlayerMessage(message) {
+
+            const messageElement =
+                document.getElementById(
+                    "playerMessage"
+                );
+
+            messageElement.textContent = message;
+
+        }
+
+
+        /* =================================
+           START MOVIE
+        ================================= */
+
+        async function startMovie() {
+
+            const updateFound =
+                await checkForNewerBuild();
+
+            if (updateFound) {
+                return;
+            }
+
+            const player =
+                document.getElementById(
+                    "moviePlayer"
+                );
+
+            if (!player.currentSrc) {
+
+                showPlayerMessage(
+                    "The movie is still in production. " +
+                    "The film will be available here " +
+                    "when animation is complete."
+                );
+
+                return;
+            }
+
+            try {
+
+                await player.play();
+
+                showPlayerMessage(
+                    "Now playing: A New Beginning in Seabrook"
+                );
+
+            } catch (error) {
+
+                showPlayerMessage(
+                    "The movie could not be started. " +
+                    "Please try again."
+                );
+
+            }
+
+        }
+
+
+        /* =================================
+           RESTART MOVIE
+        ================================= */
+
+        async function restartMovie() {
+
+            const updateFound =
+                await checkForNewerBuild();
+
+            if (updateFound) {
+                return;
+            }
+
+            const player =
+                document.getElementById(
+                    "moviePlayer"
+                );
+
+            if (!player.currentSrc) {
+
+                showPlayerMessage(
+                    "The movie is not available yet."
+                );
+
+                return;
+            }
+
+            try {
+
+                player.currentTime = 0;
+
+                await player.play();
+
+                showPlayerMessage(
+                    "Restarting the movie..."
+                );
+
+            } catch (error) {
+
+                showPlayerMessage(
+                    "The movie could not be restarted."
+                );
+
+            }
+
+        }
+
+
+        /* =================================
+           PLAYER EVENTS
+        ================================= */
+
+        document.getElementById(
+            "startButton"
+        ).addEventListener(
+            "click",
+            startMovie
+        );
+
+        document.getElementById(
+            "restartButton"
+        ).addEventListener(
+            "click",
+            restartMovie
+        );
+
+        document.getElementById(
+            "moviePlayer"
+        ).addEventListener(
+            "ended",
+            function() {
+
+                showPlayerMessage(
+                    "Thank you for watching " +
+                    "A New Beginning in Seabrook!"
+                );
+
+            }
+        );
+
+
+        /* =================================
+           DISPLAY BUILD VERSION
+        ================================= */
+
+        document.getElementById(
+            "buildDisplay"
+        ).textContent = BUILD_VERSION;
+
+
+        /* =================================
+           INITIAL UPDATE CHECK
+        ================================= */
+
+        checkForNewerBuild();
+
+    </script>
+
+</body>
+</html>
