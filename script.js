@@ -1,579 +1,242 @@
 
-/* =========================================
-   A NEW BEGINNING IN SEABROOK
-   COMPLETE JAVASCRIPT
-   ========================================= */
-
-
-/* =========================================
-   1. BUILD CONFIGURATION
-========================================= */
-
 "use strict";
+
+/* =====================================
+   A NEW BEGINNING IN SEABROOK
+   BUILD 2026-12-18.4
+===================================== */
 
 const BUILD_VERSION =
     document.querySelector('meta[name="build"]')?.content;
 
-const RELOAD_GUARD_KEY =
-    "seabrook_update_reload";
+const RELOAD_GUARD_KEY = "seabrook_update_reload";
+const UPDATE_PARAMETER = "_build_refresh";
 
-const UPDATE_PARAMETER =
-    "_build_refresh";
+const moviePlayer = document.getElementById("moviePlayer");
+const playerMessage = document.getElementById("playerMessage");
+const startButton = document.getElementById("startButton");
+const restartButton = document.getElementById("restartButton");
+const buildDisplay = document.getElementById("buildDisplay");
 
-
-/* =========================================
-   2. ELEMENT REFERENCES
-========================================= */
-
-const moviePlayer =
-    document.getElementById("moviePlayer");
-
-const playerMessage =
-    document.getElementById("playerMessage");
-
-const startButton =
-    document.getElementById("startButton");
-
-const restartButton =
-    document.getElementById("restartButton");
-
-const buildDisplay =
-    document.getElementById("buildDisplay");
-
-
-/* =========================================
-   3. INITIALIZATION
-========================================= */
-
-function initializeWebsite() {
-
-    if (!BUILD_VERSION) {
-        console.error("Build version is missing.");
-        return;
-    }
-
-    if (buildDisplay) {
-        buildDisplay.textContent = BUILD_VERSION;
-    }
-
-    if (startButton) {
-        startButton.addEventListener(
-            "click",
-            startMovie
-        );
-    }
-
-    if (restartButton) {
-        restartButton.addEventListener(
-            "click",
-            restartMovie
-        );
-    }
-
-    if (moviePlayer) {
-
-        moviePlayer.addEventListener(
-            "ended",
-            handleMovieEnded
-        );
-
-        moviePlayer.addEventListener(
-            "error",
-            handleMovieError
-        );
-
-        moviePlayer.addEventListener(
-            "playing",
-            handleMoviePlaying
-        );
-
-        moviePlayer.addEventListener(
-            "waiting",
-            handleMovieWaiting
-        );
-    }
-
-    // Check for a newer website version on page load.
-    // This check does not run periodically during playback.
-
-    checkForNewerBuild();
-}
-
-
-/* =========================================
-   4. MESSAGE SYSTEM
-========================================= */
-
-function showPlayerMessage(message) {
-
-    if (!playerMessage) {
-        return;
-    }
-
-    playerMessage.textContent = message;
-}
-
-
-/* =========================================
-   5. BUILD VERSION VALIDATION
-========================================= */
+/* =====================================
+   BUILD VERSION SYSTEM
+===================================== */
 
 function isValidBuildVersion(version) {
+    if (typeof version !== "string") return false;
 
-    if (typeof version !== "string") {
-        return false;
-    }
+    const match = version.match(/^(\d{4}-\d{2}-\d{2})\.(\d+)$/);
+    if (!match) return false;
 
-    const pattern =
-        /^\d{4}-\d{2}-\d{2}\.\d+$/;
+    const date = new Date(match[1] + "T00:00:00Z");
 
-    if (!pattern.test(version)) {
-        return false;
-    }
-
-    const datePart = version.split(".")[0];
-
-    const date = new Date(
-        datePart + "T00:00:00Z"
-    );
-
-    return (
-        !Number.isNaN(date.getTime()) &&
-        date.toISOString().slice(0, 10) === datePart
-    );
+    return !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === match[1];
 }
 
-
-/* =========================================
-   6. COMPARE BUILD VERSIONS
-========================================= */
-
-function compareBuildVersions(
-    currentVersion,
-    publishedVersion
-) {
-
-    if (
-        !isValidBuildVersion(currentVersion) ||
-        !isValidBuildVersion(publishedVersion)
-    ) {
+function compareBuildVersions(a, b) {
+    if (!isValidBuildVersion(a) || !isValidBuildVersion(b)) {
         return 0;
     }
 
-    const currentParts =
-        currentVersion.split(".");
+    const [dateA, numberA] = a.split(".");
+    const [dateB, numberB] = b.split(".");
 
-    const publishedParts =
-        publishedVersion.split(".");
+    if (dateA !== dateB) return dateA > dateB ? 1 : -1;
 
-    // Compare the date first.
-
-    if (publishedParts[0] > currentParts[0]) {
-        return 1;
-    }
-
-    if (publishedParts[0] < currentParts[0]) {
-        return -1;
-    }
-
-    // Compare the build number when dates match.
-
-    const currentNumber =
-        Number(currentParts[1]);
-
-    const publishedNumber =
-        Number(publishedParts[1]);
-
-    if (publishedNumber > currentNumber) {
-        return 1;
-    }
-
-    if (publishedNumber < currentNumber) {
-        return -1;
-    }
-
-    return 0;
+    return Number(numberA) === Number(numberB)
+        ? 0
+        : Number(numberA) > Number(numberB) ? 1 : -1;
 }
 
+function showPlayerMessage(message) {
+    if (playerMessage) playerMessage.textContent = message;
+}
 
-/* =========================================
-   7. CHECK FOR A NEWER BUILD
-========================================= */
+/* =====================================
+   CHECK FOR WEBSITE UPDATES
+===================================== */
 
 async function checkForNewerBuild() {
-
-    if (!isValidBuildVersion(BUILD_VERSION)) {
-
-        console.error(
-            "The current build version is invalid."
-        );
-
-        return false;
-    }
+    if (!isValidBuildVersion(BUILD_VERSION)) return false;
 
     try {
+        const pageURL = new URL(window.location.href);
 
-        const pageURL =
-            new URL(window.location.href);
+        pageURL.searchParams.set("_build_check", Date.now());
+        pageURL.searchParams.delete(UPDATE_PARAMETER);
 
-        // Cache-busting parameters.
+        const response = await fetch(pageURL.toString(), {
+            cache: "no-store",
+            headers: { "Cache-Control": "no-cache" }
+        });
 
-        pageURL.searchParams.set(
-            "_build_check",
-            Date.now().toString()
-        );
-
-        pageURL.searchParams.delete(
-            UPDATE_PARAMETER
-        );
-
-        const response = await fetch(
-            pageURL.toString(),
-            {
-                method: "GET",
-                cache: "no-store",
-                headers: {
-                    "Cache-Control": "no-cache"
-                }
-            }
-        );
-
-        if (!response.ok) {
-
-            console.warn(
-                "Could not check the published build."
-            );
-
-            return false;
-        }
+        if (!response.ok) return false;
 
         const html = await response.text();
+        const page = new DOMParser().parseFromString(html, "text/html");
+        const remoteVersion =
+            page.querySelector('meta[name="build"]')?.content;
 
-        const publishedDocument =
-            new DOMParser().parseFromString(
-                html,
-                "text/html"
-            );
-
-        const publishedMeta =
-            publishedDocument.querySelector(
-                'meta[name="build"]'
-            );
-
-        if (!publishedMeta) {
+        if (compareBuildVersions(BUILD_VERSION, remoteVersion) <= 0) {
             return false;
         }
 
-        const publishedVersion =
-            publishedMeta.getAttribute("content");
+        const currentURL = new URL(window.location.href);
 
-        if (!isValidBuildVersion(publishedVersion)) {
-            return false;
+        // URL guard prevents reload loops even if storage is blocked.
+        if (currentURL.searchParams.get(UPDATE_PARAMETER) === remoteVersion) {
+            showPlayerMessage("A newer version is available. Please reload.");
+            return true;
         }
-
-        const comparison =
-            compareBuildVersions(
-                BUILD_VERSION,
-                publishedVersion
-            );
-
-        // No newer version exists.
-
-        if (comparison <= 0) {
-            return false;
-        }
-
-        console.log(
-            "A newer build was found:",
-            publishedVersion
-        );
-
-        // Prevent repeated automatic reloads.
 
         let alreadyReloaded = false;
 
         try {
-
             alreadyReloaded =
-                sessionStorage.getItem(
-                    RELOAD_GUARD_KEY
-                ) === publishedVersion;
-
+                sessionStorage.getItem(RELOAD_GUARD_KEY) === remoteVersion;
         } catch (error) {
-
-            console.warn(
-                "Session storage is unavailable."
-            );
-
+            console.warn("Session storage unavailable.");
         }
 
         if (alreadyReloaded) {
-
-            showPlayerMessage(
-                "A newer version is available. " +
-                "Please reload the website."
-            );
-
+            showPlayerMessage("A newer version is available. Please reload.");
             return true;
         }
 
-        // Record the update before reloading.
-
         try {
-
-            sessionStorage.setItem(
-                RELOAD_GUARD_KEY,
-                publishedVersion
-            );
-
+            sessionStorage.setItem(RELOAD_GUARD_KEY, remoteVersion);
         } catch (error) {
-
-            console.warn(
-                "Could not save the reload guard."
-            );
-
+            console.warn("Could not save update guard.");
         }
 
-        // Reload the website with a unique URL.
+        currentURL.searchParams.set(UPDATE_PARAMETER, remoteVersion);
+        currentURL.searchParams.set("_cache_bust", Date.now());
 
-        const reloadURL =
-            new URL(window.location.href);
-
-        reloadURL.searchParams.set(
-            UPDATE_PARAMETER,
-            publishedVersion
-        );
-
-        reloadURL.searchParams.set(
-            "_cache_bust",
-            Date.now().toString()
-        );
-
-        window.location.replace(
-            reloadURL.toString()
-        );
-
+        window.location.replace(currentURL.toString());
         return true;
 
     } catch (error) {
-
-        console.warn(
-            "Build update check failed:",
-            error
-        );
-
-        // If the internet is unavailable,
-        // continue using the currently loaded website.
-
+        console.warn("Update check failed:", error);
         return false;
     }
 }
 
-
-/* =========================================
-   8. CHECK MOVIE AVAILABILITY
-========================================= */
+/* =====================================
+   MOVIE AVAILABILITY
+===================================== */
 
 function movieIsAvailable() {
+    if (!moviePlayer) return false;
 
-    if (!moviePlayer) {
-        return false;
-    }
-
-    const hasDirectSource =
-        Boolean(moviePlayer.getAttribute("src"));
-
-    const hasCurrentSource =
-        Boolean(moviePlayer.currentSrc);
-
-    const hasSourceElement =
-        Boolean(
-            moviePlayer.querySelector("source")
-        );
-
-    return (
-        hasDirectSource ||
-        hasCurrentSource ||
-        hasSourceElement
+    return Boolean(
+        moviePlayer.getAttribute("src") ||
+        moviePlayer.querySelector("source") ||
+        moviePlayer.currentSrc
     );
 }
 
-
-/* =========================================
-   9. START MOVIE
-========================================= */
+/* =====================================
+   START MOVIE
+===================================== */
 
 async function startMovie() {
+    if (!moviePlayer) return;
 
-    if (!moviePlayer) {
-        return;
-    }
+    startButton.disabled = true;
 
-    // Always check for a newer build before starting.
+    const updateFound = await checkForNewerBuild();
 
-    if (startButton) {
-        startButton.disabled = true;
-    }
+    if (updateFound) return;
 
-    const updateFound =
-        await checkForNewerBuild();
-
-    if (updateFound) {
-        return;
-    }
-
-    if (startButton) {
-        startButton.disabled = false;
-    }
-
-    // The actual movie has not been added yet.
+    startButton.disabled = false;
 
     if (!movieIsAvailable()) {
-
         showPlayerMessage(
-            "The movie is currently in production. " +
-            "Please check back when it is ready!"
+            "The movie is not ready yet. The video file has not been added."
         );
-
         return;
     }
 
     try {
-
         await moviePlayer.play();
-
-        showPlayerMessage(
-            "Now playing: A New Beginning in Seabrook"
-        );
-
+        showPlayerMessage("Now playing: A New Beginning in Seabrook");
     } catch (error) {
-
-        console.error(
-            "Movie playback error:",
-            error
-        );
-
-        showPlayerMessage(
-            "The movie could not be started. " +
-            "Please try again."
-        );
-
+        console.error(error);
+        showPlayerMessage("The movie could not start. Please try again.");
     }
 }
 
-
-/* =========================================
-   10. RESTART MOVIE
-========================================= */
+/* =====================================
+   RESTART MOVIE
+===================================== */
 
 async function restartMovie() {
+    if (!moviePlayer) return;
 
-    if (!moviePlayer) {
-        return;
-    }
+    restartButton.disabled = true;
 
-    if (restartButton) {
-        restartButton.disabled = true;
-    }
+    const updateFound = await checkForNewerBuild();
 
-    // Check for updates before restarting.
+    if (updateFound) return;
 
-    const updateFound =
-        await checkForNewerBuild();
-
-    if (updateFound) {
-        return;
-    }
-
-    if (restartButton) {
-        restartButton.disabled = false;
-    }
+    restartButton.disabled = false;
 
     if (!movieIsAvailable()) {
-
-        showPlayerMessage(
-            "The movie is not available yet."
-        );
-
+        showPlayerMessage("The movie video file has not been added yet.");
         return;
     }
 
     try {
-
         moviePlayer.currentTime = 0;
-
         await moviePlayer.play();
-
-        showPlayerMessage(
-            "Restarting A New Beginning in Seabrook..."
-        );
-
+        showPlayerMessage("Restarting the movie...");
     } catch (error) {
-
-        console.error(
-            "Movie restart error:",
-            error
-        );
-
-        showPlayerMessage(
-            "The movie could not be restarted."
-        );
-
+        console.error(error);
+        showPlayerMessage("The movie could not be restarted.");
     }
 }
 
+/* =====================================
+   PLAYER EVENTS
+===================================== */
 
-/* =========================================
-   11. MOVIE PLAYBACK EVENTS
-========================================= */
+function initializeWebsite() {
+    if (buildDisplay) {
+        buildDisplay.textContent = BUILD_VERSION || "Unknown";
+    }
 
-function handleMoviePlaying() {
+    if (startButton) {
+        startButton.addEventListener("click", startMovie);
+    }
 
-    showPlayerMessage(
-        "Now playing: A New Beginning in Seabrook"
-    );
+    if (restartButton) {
+        restartButton.addEventListener("click", restartMovie);
+    }
 
+    if (moviePlayer) {
+        moviePlayer.addEventListener("playing", () => {
+            showPlayerMessage("Now playing: A New Beginning in Seabrook");
+        });
+
+        moviePlayer.addEventListener("waiting", () => {
+            showPlayerMessage("Loading movie...");
+        });
+
+        moviePlayer.addEventListener("ended", () => {
+            showPlayerMessage("THE END... PART 2 IS COMING!");
+        });
+
+        moviePlayer.addEventListener("error", () => {
+            showPlayerMessage("There was a problem loading the movie.");
+        });
+    }
+
+    checkForNewerBuild();
 }
-
-function handleMovieWaiting() {
-
-    showPlayerMessage(
-        "Loading movie..."
-    );
-
-}
-
-function handleMovieEnded() {
-
-    showPlayerMessage(
-        "Thank you for watching " +
-        "A New Beginning in Seabrook!"
-    );
-
-}
-
-function handleMovieError() {
-
-    showPlayerMessage(
-        "There was a problem loading the movie."
-    );
-
-}
-
-
-/* =========================================
-   12. START WEBSITE
-========================================= */
 
 if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeWebsite
-    );
-
+    document.addEventListener("DOMContentLoaded", initializeWebsite);
 } else {
-
     initializeWebsite();
-
 }
