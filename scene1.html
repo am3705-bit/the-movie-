@@ -1,1 +1,117 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="build" content="2026-12-18.5">
+<title>A New Beginning in Seabrook — Scene 1</title>
+<style>
+:root { color-scheme: dark; --ink:#f7f7ff; --panel:rgba(8,14,31,.78); }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:#081326; color:var(--ink); font-family:Arial,Helvetica,sans-serif; display:grid; place-items:center; padding:18px; }
+main { width:min(1100px,100%); }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+h1 { font-size:clamp(1.1rem,3vw,1.7rem); margin:0; }
+#clock { color:#cbd5e1; font-variant-numeric:tabular-nums; }
+#screen { position:relative; overflow:hidden; aspect-ratio:16/9; border:2px solid #53627f; border-radius:16px; background:linear-gradient(#77c9f4 0 55%,#f7d7a4 56% 65%,#398c83 66%); box-shadow:0 18px 60px #0008; }
+.sky { position:absolute; inset:0 0 35%; background:linear-gradient(#64b9ee,#d7efff); }
+.sun { position:absolute; width:9%; aspect-ratio:1; border-radius:50%; background:#fff1b6; top:9%; right:13%; box-shadow:0 0 55px #fff5b0; }
+.cloud { position:absolute; width:18%; height:7%; border-radius:50%; background:#fff9; filter:blur(1px); top:22%; left:12%; }
+.cloud:after,.cloud:before { content:""; position:absolute; background:inherit; border-radius:50%; }
+.cloud:before { width:55%; height:130%; left:20%; top:-55%; }
+.cloud:after { width:50%; height:110%; right:5%; top:-35%; }
+.sea { position:absolute; left:0; right:0; bottom:25%; height:28%; background:repeating-linear-gradient(175deg,#3d9cba 0 7px,#58b3c8 8px 11px); }
+.ground { position:absolute; bottom:0; height:29%; width:100%; background:linear-gradient(#68a76b,#39734f); }
+.road { position:absolute; bottom:0; left:39%; width:28%; height:32%; background:#8a929a; clip-path:polygon(38% 0,62% 0,100% 100%,0 100%); opacity:.9; }
+.school { position:absolute; bottom:26%; left:34%; width:34%; height:37%; background:#f1dfc7; border:5px solid #aa8060; box-shadow:0 8px 0 #9b7355; }
+.school:before { content:"LAKESIDE HIGH SCHOOL"; position:absolute; top:7%; width:100%; text-align:center; color:#34445d; font-weight:bold; font-size:clamp(8px,1.3vw,15px); }
+.school:after { content:""; position:absolute; left:44%; bottom:0; width:14%; height:42%; background:#6a829b; border:3px solid #40536c; }
+.window { position:absolute; width:15%; height:23%; top:38%; background:#8bc9dc; border:3px solid #7b6b5c; }
+.w1{left:10%}.w2{left:31%}.w3{right:10%}
+#sceneLabel { position:absolute; top:5%; left:5%; padding:8px 12px; background:#071326aa; border:1px solid #ffffff55; border-radius:99px; font-size:clamp(10px,1.5vw,14px); letter-spacing:.08em; text-transform:uppercase; }
+#lucas { position:absolute; bottom:17%; left:18%; width:9%; height:32%; transition:left 1.2s ease, transform .8s ease; }
+.head { position:absolute; top:0; left:24%; width:53%; height:31%; border-radius:48% 48% 45% 45%; background:#f0c49e; border:2px solid #493d43; z-index:2; }
+.hair { position:absolute; top:-3%; left:20%; width:62%; height:17%; background:#69452f; border-radius:55% 55% 15% 15%; z-index:3; transform:rotate(-5deg); }
+.eye { position:absolute; top:43%; width:9%; height:5%; background:#315b87; border-radius:50%; z-index:4; }
+.e1{left:37%}.e2{left:60%}
+.body { position:absolute; top:29%; left:13%; width:75%; height:46%; background:#17243b; border:2px solid #d7dce7; border-radius:16% 16% 5% 5%; }
+.shirt { position:absolute; top:31%; left:40%; width:20%; height:27%; background:#fff; clip-path:polygon(0 0,100% 0,55% 100%,45% 100%); z-index:2; }
+.tie { position:absolute; top:35%; left:47%; width:9%; height:24%; background:#283e5e; clip-path:polygon(50% 0,100% 18%,65% 100%,35% 100%,0 18%); z-index:3; }
+.leg { position:absolute; top:72%; width:24%; height:28%; background:#202a3b; border-radius:0 0 7px 7px; }
+.l1{left:24%}.l2{left:54%}
+#sophie { position:absolute; bottom:17%; right:18%; width:9%; height:32%; opacity:0; transform:translateY(12px); transition:opacity .8s,transform .8s; }
+#sophie .head { background:#f2c9a8; }
+#sophie .hair { background:#d9ad55; height:32%; width:76%; left:12%; border-radius:50% 50% 35% 35%; }
+#sophie .body { background:#243d70; border-color:#e5d9c9; }
+#sophie .leg { background:#e6d9ca; }
+#caption { position:absolute; left:5%; right:5%; bottom:4%; min-height:18%; display:grid; align-content:center; text-align:center; padding:12px 18px; background:var(--panel); border:1px solid #ffffff55; border-radius:12px; font-size:clamp(13px,2vw,21px); line-height:1.35; text-shadow:0 2px 3px #000; }
+#caption small { display:block; color:#a9d9ff; font-size:.7em; margin-bottom:4px; letter-spacing:.08em; text-transform:uppercase; }
+.controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:13px; }
+button { border:0; border-radius:9px; padding:11px 16px; background:#dcecff; color:#10213b; font-weight:bold; cursor:pointer; }
+button.secondary { background:#253650; color:#eef5ff; border:1px solid #71809a; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+progress { flex:1; min-width:130px; height:10px; accent-color:#8ed3ff; }
+.note { color:#bdc9dc; font-size:.88rem; line-height:1.45; margin-top:12px; }
+@media(max-width:600px){ body{padding:8px} #screen{border-radius:9px} .school{left:30%;width:42%} #lucas{left:12%} #sophie{right:12%} }
+</style>
+</head>
+<body>
+<main>
+<header><h1>A New Beginning in Seabrook</h1><div id="clock">00:00 / 05:00</div></header>
+<section id="screen" aria-label="Animated scene preview">
+  <div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="sea"></div><div class="ground"></div>
+  <div class="road"></div>
+  <div class="school"><i class="window w1"></i><i class="window w2"></i><i class="window w3"></i></div>
+  <div id="sceneLabel">Scene 1 · A Fresh Start</div>
+  <div id="lucas" aria-label="Lucas, a student in a dark formal outfit">
+    <div class="hair"></div><div class="head"><i class="eye e1"></i><i class="eye e2"></i></div>
+    <div class="body"></div><div class="shirt"></div><div class="tie"></div><div class="leg l1"></div><div class="leg l2"></div>
+  </div>
+  <div id="sophie" aria-label="Sophie, a student in a navy dress">
+    <div class="hair"></div><div class="head"><i class="eye e1"></i><i class="eye e2"></i></div>
+    <div class="body"></div><div class="leg l1"></div><div class="leg l2"></div>
+  </div>
+  <div id="caption"><div><small>Narrator</small>Seabrook, Florida. A bright new morning begins.</div></div>
+</section>
+<div class="controls">
+  <button id="play">Play</button><button class="secondary" id="restart">Restart</button>
+  <button class="secondary" id="skip">Next moment</button>
+  <progress id="progress" max="300" value="0"></progress>
+</div>
+<p class="note">This is the first browser-animation prototype: it has timed scenes, moving character placements, and dialogue captions. It is not yet a rendered MP4 or finished hand-drawn anime. Keep this file in the same GitHub repository; it runs directly in a browser.</p>
+</main>
+<script>
+(() => {
+ const duration=300, clock=document.getElementById('clock'), caption=document.getElementById('caption'),
+       lucas=document.getElementById('lucas'), sophie=document.getElementById('sophie'),
+       label=document.getElementById('sceneLabel'), progress=document.getElementById('progress'),
+       play=document.getElementById('play');
+ let elapsed=0, running=false, last=0, raf=0, current=-1;
+ const moments=[
+  {t:0, name:'Seabrook', speaker:'Narrator', text:'Seabrook, Florida. A bright new morning begins.', l:18, s:82},
+  {t:35, name:'A Fresh Start', speaker:'Lucas', text:'So... this is Seabrook. My new home.', l:25, s:82},
+  {t:75, name:'A New School', speaker:'Narrator', text:'After settling in, Lucas makes his way to Lakeside High School.', l:35, s:82},
+  {t:115, name:'Welcome to Lakeside', speaker:'Teacher', text:'You must be Lucas Mitchell. Welcome to Lakeside High!', l:43, s:82},
+  {t:150, name:'Room 204', speaker:'Lucas', text:'Thank you, sir. I hope I can find my way around.', l:48, s:82},
+  {t:190, name:'An Accidental Meeting', speaker:'Narrator', text:'Later, in the hallway, Lucas turns a corner—and bumps into another student.', l:58, s:70, showS:true},
+  {t:220, name:'An Accidental Meeting', speaker:'Lucas', text:'Oh! I'm so sorry. Let me help you with those books.', l:60, s:68, showS:true},
+  {t:250, name:'Nice to Meet You', speaker:'Sophie', text:'It’s okay! I wasn’t watching where I was going either.', l:60, s:68, showS:true},
+  {t:275, name:'A New Beginning', speaker:'Lucas', text:'I’m Lucas, by the way.', l:60, s:68, showS:true},
+  {t:290, name:'A New Beginning', speaker:'Sophie', text:'I’m Sophie. Nice to meet you!', l:60, s:68, showS:true}
+ ];
+ function format(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+ function render(){
+   let idx=0; for(let i=0;i<moments.length;i++){if(elapsed>=moments[i].t)idx=i;}
+   if(idx!==current){current=idx;const m=moments[idx];label.textContent=m.name;caption.innerHTML=`<div><small>${m.speaker}</small>${m.text}</div>`;lucas.style.left=m.l+'%';sophie.style.right=(100-m.s)+'%';sophie.style.opacity=m.showS?'1':'0';sophie.style.transform=m.showS?'translateY(0)':'translateY(12px)';}
+   clock.textContent=`${format(elapsed)} / 05:00`;progress.value=elapsed;
+ }
+ function frame(ts){if(!running)return;if(!last)last=ts;const delta=(ts-last)/1000;last=ts;elapsed=Math.min(duration,elapsed+delta);render();if(elapsed>=duration){running=false;play.textContent='Play again';caption.innerHTML='<div><small>End of first section</small>Lucas and Sophie have just met. Their story is only beginning...</div>';return;}raf=requestAnimationFrame(frame);}
+ function start(){if(elapsed>=duration)elapsed=0;if(!running){running=true;last=0;play.textContent='Pause';raf=requestAnimationFrame(frame);}}
+ play.addEventListener('click',()=>{if(running){running=false;cancelAnimationFrame(raf);play.textContent='Play';}else start();});
+ document.getElementById('restart').addEventListener('click',()=>{running=false;cancelAnimationFrame(raf);elapsed=0;current=-1;play.textContent='Play';render();});
+ document.getElementById('skip').addEventListener('click',()=>{elapsed=Math.min(duration,elapsed+30);render();if(elapsed>=duration){running=false;cancelAnimationFrame(raf);play.textContent='Play again';}});
+ render();
+})();
+</script>
+</body>
+</html>
